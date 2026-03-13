@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clar & Roberto</title>
+  <meta name="description" content="¡Nos casamos! y queremos que nos acompañes">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Clar &amp; Roberto">
+  <meta property="og:description" content="¡Nos casamos! y queremos que nos acompañes">
+  <meta property="og:image" content="https://i.ibb.co/27cSVyQK/Link-Preview.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://claribertowedding.wedsites.com/">
+
+  <!-- Twitter/X card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clar &amp; Roberto">
+  <meta name="twitter:description" content="¡Nos casamos! y queremos que nos acompañes">
+  <meta name="twitter:image" content="https://i.ibb.co/27cSVyQK/Link-Preview.jpg">
+
+  <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Lato:wght@500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #F4622A;
+      --pink: #E8457A;
+      --cream: #FAF6F0;
+      --warm-dark: #1C1510;
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      min-height: -webkit-fill-available;
+      background: var(--cream);
+      font-family: 'Questrial', sans-serif;
+      overflow: hidden;
+    }
+
+    /* ── SCREEN 1: TURNTABLE ── */
+    #screen1 {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100vh; height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1.2s ease;
+    }
+
+    #screen1::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(244,98,42,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(232,69,122,0.06) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    #screen1.hide { opacity: 0; pointer-events: none; }
+
+    /* ── TURNTABLE ── */
+    #turntable {
+      position: relative;
+      width: 380px;
+      height: 320px;
+      animation: zoomOut 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    }
+
+    @keyframes zoomOut {
+      0%   { transform: scale(3.4); opacity: 0; }
+      15%  { opacity: 1; }
+      100% { transform: scale(1);   opacity: 1; }
+    }
+
+    /* frosted plinth */
+    #plinth {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 285px;
+      background: rgba(255, 255, 255, 0.38);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow:
+        0 24px 60px rgba(232,69,122,0.06),
+        0 8px 24px rgba(244,98,42,0.06),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    #plinth::before { display: none; }
+
+    /* platter recess */
+    #platter-recess {
+      position: absolute;
+      top: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 238px; height: 238px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1c1a1a 0%, #0d0d0d 100%);
+      box-shadow: inset 0 4px 18px rgba(0,0,0,0.65), 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    /* ── VINYL DISC ── */
+    #vinyl {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 248px; height: 248px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%,
+          #2e2c2c 0%, #111 36%,
+          #1d1b1b 36.6%, #111 40.5%,
+          #1d1b1b 41%, #111 47%,
+          #1d1b1b 47.5%, #111 53%,
+          #1d1b1b 53.5%, #111 59%,
+          #1d1b1b 59.5%, #111 65%,
+          #1d1b1b 65.5%, #111 71%,
+          #252323 100%
+        );
+      box-shadow: 0 4px 22px rgba(0,0,0,0.5);
+      animation: spinVinyl 4.5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    #vinyl.spinning { animation-play-state: running; }
+
+    @keyframes spinVinyl {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to   { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    /* gradient label */
+    #vinyl::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 35%; height: 35%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 33%, var(--pink), var(--orange));
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.22);
+    }
+
+    /* monogram */
+    #label-mono {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: 76px; height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    #label-mono svg {
+      width: 66px; height: auto;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.18));
+    }
+
+    /* spindle */
+    #spindle {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--cream);
+      z-index: 5;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    }
+
+    /* ── TONEARM ── */
+    #tonearm {
+      position: absolute;
+      top: 14px; right: 14px;
+      z-index: 20;
+    }
+
+    #pivot {
+      position: absolute;
+      top: 0; right: 0;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 36% 30%, #e8e8e8, #999);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+
+    #arm {
+      position: absolute;
+      top: 11px; right: 11px;
+      width: 128px; height: 5px;
+      background: linear-gradient(90deg, #aaa, #ddd 40%, #bbb);
+      border-radius: 3px;
+      transform-origin: right center;
+      transform: rotate(-40deg);
+      transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    #arm.dropped { transform: rotate(-13deg); }
+
+    /* headshell */
+    #arm::before {
+      content: '';
+      position: absolute;
+      left: -16px; top: 50%;
+      transform: translateY(-50%) rotate(4deg);
+      width: 16px; height: 10px;
+      background: linear-gradient(135deg, #d0d0d0, #aaa);
+      border-radius: 3px 0 0 5px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* needle */
+    #arm::after {
+      content: '';
+      position: absolute;
+      left: -14px; top: 100%;
+      width: 2px; height: 11px;
+      background: #888;
+      border-radius: 0 0 2px 2px;
+    }
+
+    #counterweight {
+      position: absolute;
+      right: -16px; top: 50%;
+      transform: translateY(-50%);
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 36% 30%, #e0e0e0, #999);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    /* red dots */
+    #dots {
+      position: absolute;
+      bottom: 20px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; gap: 7px;
+    }
+    #dots span {
+      width: 7px; height: 7px; border-radius: 50%;
+    }
+    #dots span:nth-child(1) { background:var(--pink); box-shadow:0 0 5px rgba(232,69,122,0.5); }
+    #dots span:nth-child(2) { background:var(--orange); box-shadow:0 0 5px rgba(244,98,42,0.4); }
+
+    /* ── NAMES ── */
+    #names {
+      margin-top: 32px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    #names.visible { opacity: 1; transform: translateY(0); }
+
+    #names h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 400;
+      color: #ed4672;
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+    }
+    #names h1 em { font-style: normal; color: #ff7c15; font-family: 'Lato', sans-serif; font-weight: 500; }
+
+    /* decorative dots */
+    .dot {
+      position: fixed; border-radius: 50%;
+      pointer-events: none; opacity: 0;
+      animation: floatDot 6s ease-in-out infinite;
+    }
+    .dot:nth-child(1) { width:9px;  height:9px;  background:var(--orange); top:14%; left:7%;   animation-delay:2s; }
+    .dot:nth-child(2) { width:5px;  height:5px;  background:var(--pink);   top:72%; left:6%;   animation-delay:2.8s; }
+    .dot:nth-child(3) { width:7px;  height:7px;  background:var(--orange); top:23%; right:8%;  animation-delay:1.6s; }
+    .dot:nth-child(4) { width:4px;  height:4px;  background:var(--pink);   top:65%; right:7%;  animation-delay:3.2s; }
+    .dot:nth-child(5) { width:6px;  height:6px;  background:var(--orange); top:88%; left:20%;  animation-delay:3.8s; }
+    .dot:nth-child(6) { width:4px;  height:4px;  background:var(--pink);   top:9%;  right:22%; animation-delay:1.2s; }
+    @keyframes floatDot {
+      0%,100% { opacity:0.35; transform:translateY(0); }
+      50%      { opacity:0.7;  transform:translateY(-10px); }
+    }
+
+    /* ── SCREEN 2: LYRIC ── */
+    #screen2 {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100vh; height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.3s ease;
+      z-index: 50;
+    }
+    #screen2::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 60%, rgba(244,98,42,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 30%, rgba(232,69,122,0.07) 0%, transparent 55%);
+    }
+    #screen2.visible { opacity: 1; pointer-events: all; }
+
+    #lyric {
+      text-align: center;
+      padding: 0 40px;
+      position: relative;
+    }
+
+    #lyric p {
+      font-size: clamp(22px, 3.8vw, 40px);
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: 0.025em;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    #lyric p.line1 { color: var(--orange); }
+    #lyric p.line2 { color: var(--pink); margin-top: 4px; }
+    #lyric p.show  { opacity: 1; transform: translateY(0); }
+
+    #lyric .ornament {
+      font-size: 18px;
+      color: var(--pink);
+      opacity: 0;
+      margin-top: 30px;
+      letter-spacing: 0.35em;
+      transition: opacity 1s ease;
+    }
+    #lyric .ornament.show { opacity: 0.45; }
+
+    /* ── PLAY BUTTON ── */
+    #play-btn {
+      width: 66px; height: 66px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      opacity: 0.5;
+      transition: opacity 0.3s ease, transform 0.2s ease;
+      pointer-events: none; /* disabled until turntable is on frame */
+    }
+
+    #play-btn.enabled {
+      opacity: 1;
+      pointer-events: all;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    #play-btn:hover { transform: scale(1.08); }
+    #play-btn:active { transform: scale(0.93); transition: transform 0.08s ease; }
+
+    #play-btn svg { width: 66px; height: 66px; }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.06); }
+    }
+
+    #monogram-svg svg {
+      width: 66px; height: auto;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.18));
+    }
+
+  </style>
+</head>
+<body>
+
+  <audio id="wedding-audio" preload="auto">
+  <source src="https://res.cloudinary.com/dthyrzqg7/video/upload/v1773188800/LP_AUDIO_mixdown3_pyldog.mp3" type="audio/mpeg">
+</audio>
+
+<div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+
+  <!-- SCREEN 1: turntable -->
+  <div id="screen1">
+    <div id="turntable">
+      <div id="plinth"></div>
+      <div id="platter-recess"></div>
+
+      <div id="vinyl">
+        <div id="label-mono">
+          <!-- play button -->
+          <div id="play-btn" title="Play">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="12" fill="rgba(255,255,255,0.2)"/>
+              <polygon points="9,7 19,12 9,17" fill="white"/>
+            </svg>
+          </div>
+          <!-- monogram (hidden until play) -->
+          <div id="monogram-svg" style="display:none;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 426.27 259.47">
+            <defs><style>.m{fill:#fff}</style></defs>
+            <g>
+              <path class="m" d="M177.94,204.55c.06.08.12.17.18.25l.35.47c1.61,2.2,3.29,4,5.16,5.53,3.16,2.59,6.75,4.59,10.68,5.94.18.06.35.13.53.2.21.07.43.12.64.18l.74.21.29.09c.55.16,1.09.32,1.64.46.15.04.3.05.44.08.39-.42.81-.8,1.2-1.23,9.61-10.64,16.81-21.46,21.62-35.18h-27.11c-3.89,9.48-9.42,16.17-16.37,23.01Z"/>
+              <path class="m" d="M73.7,56.82c12.92-8.12,28.53-12.18,46.84-12.18s34.31,4.12,46.66,12.35c3.21,2.14,6.12,4.55,8.88,7.08,1.13,1.03,2.29,2.03,3.35,3.12,0,0,0,0,.01-.01,11.6,10.94,14.59,22.41,14.88,23.09h27.11c-2.53-7.34-5.76-14.17-9.62-20.56,0,0-.17-.32-.47-.75-.04-.05-.05-.08-.1-.14-.77-1.24-1.52-2.5-2.34-3.71-3.72-5.15-10.26-13.38-15.36-17.88-.71-.63-1.4-1.19-2.05-1.64-7.82-6.8-16.67-12.48-26.68-16.9-13.72-6.06-29.17-9.09-46.32-9.09-22.65,0-42.2,5.21-58.67,15.61-16.47,10.41-29.11,24.42-37.91,42.03-8.81,17.62-13.21,37.18-13.21,58.67s4.4,41.06,13.21,58.67c8.8,17.62,21.44,31.63,37.91,42.03,16.47,10.41,36.03,15.61,58.67,15.61,17.16,0,32.6-3.03,46.32-9.09,2.6-1.15,3.39-1.41,5.84-2.73-3.4-1.91-6.62-4.09-9.58-6.59-3.13-2.64-6.05-5.73-8.65-9.18-.4-.52-.77-1.07-1.15-1.61l-.09-.13c-9.46,3.45-18.48,4.29-30.63,4.29-18.3,0-33.91-4.06-46.84-12.18-12.93-8.12-22.7-19.1-29.34-32.94-6.64-13.84-9.95-29.22-9.95-46.15s3.31-32.6,9.95-46.32c6.63-13.72,16.41-24.65,29.34-32.77Z"/>
+            </g>
+            <g>
+              <path class="m" d="M213.45,61.97l1.58,2.35c17.31-4.99,38,4.92,41.09,23.45,1.02,6.15,10.98,3.02,17.41,2.05.52-36.91-40.5-53.4-71.56-41.25,4.17,4.27,7.84,7.79,11.48,13.4Z"/>
+              <path class="m" d="M321.62,235.21l-36.79-36.17c6.76-10.45,11.05-21.71,14.27-33.41h-20.21c-1.97,6.81-4.45,13.35-7.94,19.64-3.16-3.1-9.82-9.64-13.02-12.78v28.22s1.28,1.26,1.32,1.29c-19.24,23.25-62.37,35.52-83.47,8.29-17.25-23.28,1.52-55.2,26.16-64.6,4.79,4.71,16.66,16.37,21.31,20.93v-28.21c-8.61-7.88-19.18-19.68-23.99-27.73-4.86-7.29-7.82-9.22-12.84-22.54-3.97-10.52-10.3-14.9-10.3-14.9-5.49,15.16-2.63,41.23,13.61,59.15-33.54,13.25-55.68,57.11-32.44,88.31,27.65,38.44,87.29,26.17,115.19-5.71,6.75,4.83,24.72,29.32,34.33,27.58,5.54,0,16.78,0,22.3,0l-7.5-7.38Z"/>
+            </g>
+            <g>
+              <path class="m" d="M227.22,244.89v4.59h25.73v-15.85c-2.6,1.66-5.29,3.21-8.07,4.62-5.49,2.79-11.44,5.01-17.66,6.64Z"/>
+              <path class="m" d="M357.61,157.86c8.46-2.06,16.93-5.32,25.39-9.78,8.46-4.46,15.5-11.03,21.1-19.73,5.6-8.69,8.41-20.36,8.41-35,0-21.73-6.92-39-20.76-51.81-13.84-12.81-32.42-19.22-55.76-19.22h-108.77v16.9c.06,0,.12,0,.18,0l.29.02c5.88.32,11.49,1.49,16.69,3.48,3,1.15,5.85,2.56,8.58,4.19v-.24h79.95c16.24,0,29.28,4.18,39.11,12.52,9.83,8.35,14.75,19.73,14.75,34.14,0,11.67-2.92,20.76-8.75,27.28-5.83,6.52-12.99,11.04-21.44,13.55-8.47,2.52-16.81,3.77-25.05,3.77h-78.57v-36.76s.01-4.37,0-4.38c-3.3-26.59-23.71-26.13-25.56-26.03-.06,0-.12,4.28-.18,4.28v102.34h0v40.09c3.86-1.21,7.54-2.72,10.96-4.52,4.48-2.36,8.67-5.22,12.47-8.48.79-.68,1.54-1.41,2.3-2.12v-40.21h61.14l17.78.16,54.9,87.15h30.54l-59.7-91.61Z"/>
+            </g>
+          </svg>
+          </div>
+        </div>
+        <div id="spindle"></div>
+      </div>
+
+      <div id="tonearm">
+        <div id="pivot"></div>
+        <div id="arm"><div id="counterweight"></div></div>
+      </div>
+
+      <div id="dots"><span></span><span></span></div>
+    </div>
+
+    <div id="names">
+      <h1>Clar <em>&</em> Roberto</h1>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: lyric -->
+  <div id="screen2">
+    <div id="lyric">
+      <p class="line1">You're the piece of gold</p>
+      <p class="line2">that flashes on my soul</p>
+      <div class="ornament">✦ ✦ ✦</div>
+    </div>
+  </div>
+
+  <script>
+    const lang = navigator.language || navigator.userLanguage;
+    const REDIRECT_URL = 'https://claribertowedding.wedsites.com/';
+
+    const vinyl    = document.getElementById('vinyl');
+    const arm      = document.getElementById('arm');
+    const names    = document.getElementById('names');
+    const screen1  = document.getElementById('screen1');
+    const screen2  = document.getElementById('screen2');
+    const line1    = document.querySelector('#lyric .line1');
+    const line2    = document.querySelector('#lyric .line2');
+    const ornament = document.querySelector('#lyric .ornament');
+    const playBtn  = document.getElementById('play-btn');
+    const monoSvg  = document.getElementById('monogram-svg');
+    const audio    = document.getElementById('wedding-audio');
+
+    let animationStarted = false;
+    let line1shown = false, line2shown = false, ornamentShown = false, fadingOut = false, redirected = false;
+
+    // Enable play button once turntable is on frame
+    setTimeout(() => {
+      names.classList.add('visible');
+      playBtn.classList.add('enabled');
+    }, 1800);
+
+    // All lyric/scene triggers driven by audio clock — no guessing
+    audio.addEventListener('timeupdate', () => {
+      const t = audio.currentTime;
+
+      // Crossfade to lyric screen at t=5s
+      if (t >= 5.0 && !screen2.classList.contains('visible')) {
+        screen2.classList.add('visible');
+        screen1.classList.add('hide');
+      }
+
+      // Line 1 at exact sung moment
+      if (t >= 7.3 && !line1shown) {
+        line1.classList.add('show');
+        line1shown = true;
+      }
+
+      // Line 2 at exact sung moment
+      if (t >= 13.5 && !line2shown) {
+        line2.classList.add('show');
+        line2shown = true;
+      }
+
+      // Ornament 2s after line 2
+      if (t >= 15.5 && !ornamentShown) {
+        ornament.classList.add('show');
+        ornamentShown = true;
+      }
+
+      // Fade out audio at t=19s + redirect after fade
+      if (t >= 19.0 && !fadingOut) {
+        fadingOut = true;
+        const fadeOut = setInterval(() => {
+          if (audio.volume > 0.05) {
+            audio.volume = Math.max(0, audio.volume - 0.05);
+          } else {
+            audio.volume = 0;
+            audio.pause();
+            clearInterval(fadeOut);
+          }
+        }, 100);
+        // audio is paused after fade so timeupdate won't fire — use setTimeout instead
+        setTimeout(() => { window.location.href = REDIRECT_URL; }, 2500);
+      }
+    });
+
+    function startAnimation() {
+      if (animationStarted) return;
+      animationStarted = true;
+
+      // Swap play button for monogram
+      playBtn.style.transition = 'opacity 0.4s ease';
+      playBtn.style.opacity = '0';
+      setTimeout(() => {
+        playBtn.style.display = 'none';
+        monoSvg.style.display = 'flex';
+        monoSvg.style.opacity = '0';
+        monoSvg.style.transition = 'opacity 0.4s ease';
+        setTimeout(() => { monoSvg.style.opacity = '1'; }, 20);
+      }, 400);
+
+      // Audio plays immediately — clock starts now
+      audio.play();
+
+      // Arm drops
+      setTimeout(() => arm.classList.add('dropped'), 100);
+
+      // Vinyl spins almost instantly
+      setTimeout(() => vinyl.classList.add('spinning'), 300);
+    }
+
+    playBtn.addEventListener('click', startAnimation);
+    playBtn.addEventListener('touchstart', () => playBtn.style.transform = 'scale(0.93)');
+    playBtn.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      playBtn.style.transform = '';
+      startAnimation();
+    });
+  </script>
+</body>
+</html>
